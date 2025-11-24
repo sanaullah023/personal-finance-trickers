@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Finance Trickers</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <h1>Personal Finance Trickers</h1>
+    <input type="text" id="searchInput" onkeyup="searchTable()" placeholder="Search for..">
+    <table>
+        <thead>
+            <tr>
+                <th>Category</th>
+                <th>Tricker</th>
+                <th>Description</th>
+                <th>Difficulty</th>
+                <th>Tags</th>
+                <th>Related Articles</th>
+            </tr>
+        </thead>
+        <tbody id="trickersTable">
+            <tr>
+                <td>Budgeting</td>
+                <td>The 50/30/20 Rule</td>
+                <td>Allocate 50% of your income to needs, 30% to wants, and 20% to savings and debt repayment.</td>
+                <td>Easy</td>
+                <td>budgeting, rule</td>
+                <td><a href="#">Read More</a></td>
+            </tr>
+            <tr>
+                <td>Savings</td>
+                <td>Pay Yourself First</td>
+                <td>Automatically transfer a portion of your paycheck to your savings account before you have a chance to spend it.</td>
+                <td>Easy</td>
+                <td>savings, automation</td>
+                <td><a href="#">Read More</a></td>
+            </tr>
+            <tr>
+                <td>Investing</td>
+                <td>Start Early and Be Consistent</td>
+                <td>The earlier you start investing, the more time your money has to grow through compounding.</td>
+                <td>Medium</td>
+                <td>investing, long-term</td>
+                <td><a href="#">Read More</a></td>
+            </tr>
+            <tr>
+                <td>Debt</td>
+                <td>The Snowball Method</td>
+                <td>Pay off your smallest debts first to build momentum and motivation.</td>
+                <td>Medium</td>
+                <td>debt, motivation</td>
+                <td><a href="#">Read More</a></td>
+            </tr>
+            <tr>
+                <td>Budgeting</td>
+                <td>The Envelope System</td>
+                <td>Use physical envelopes for different spending categories to control spending.</td>
+                <td>Medium</td>
+                <td>budgeting, cash</td>
+                <td><a href="#">Read More</a></td>
+            </tr>
+            <tr>
+                <td>Retirement</td>
+                <td>The 4% Rule</td>
+                <td>A rule of thumb for withdrawing money from a retirement account.</td>
+                <td>Hard</td>
+                <td>retirement, withdrawal</td>
+                <td><a href="#">Read More</a></td>
+            </tr>
+            <tr>
+                <td>Credit</td>
+                <td>Check Your Credit Score</td>
+                <td>Monitor your credit score regularly and take steps to improve it.</td>
+                <td>Easy</td>
+                <td>credit, monitoring</td>
+                <td><a href="#">Read More</a></td>
+            </tr>
+            <tr>
+                <td>Savings</td>
+                <td>Build an Emergency Fund</td>
+                <td>Aim to save 3-6 months of living expenses for unexpected events.</td>
+                <td>Medium</td>
+                <td>savings, emergency</td>
+                <td><a href="#">Read More</a></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <script>
+        function searchTable() {
+            var input, filter, table, tr, td, i, txtValue;
+            input = document.getElementById("searchInput");
+            filter = input.value.toUpperCase();
+            table = document.getElementById("trickersTable");
+            tr = table.getElementsByTagName("tr");
+            for (i = 0; i < tr.length; i++) {
+                td = tr[i].getElementsByTagName("td");
+                let match = false;
+                for (let j = 0; j < td.length; j++) {
+                    if (td[j]) {
+                        txtValue = td[j].textContent || td[j].innerText;
+                        if (txtValue.toUpperCase().indexOf(filter) > -1) {
+                            match = true;
+                            break;
+                        }
+                    }
+                }
+                if (match) {
+                    tr[i].style.display = "";
+                } else {
+                    tr[i].style.display = "none";
+                }
+            }
+        }
+    </script>
+</body>
+</html>
